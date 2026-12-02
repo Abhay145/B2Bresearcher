@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --token-paper: #F5F2EB;
+  --token-paper-elevated: #FBF9F4;
+  --token-paper-sunken: #EAE5DA;
+  --token-ink: #161513;
+  --token-ink-muted: #524F48;
+  --token-ink-faint: #6D685F;
+  --token-rule: #D6D0C4;
+  --token-rule-strong: #B6AE9E;
+  --token-signal: #C8371D;
+  --token-signal-soft: #F6E3DD;
+  --token-signal-ink: #FAF7F2;
+  --token-moss: #285942;
+  --token-moss-soft: #E2ECE6;
+  --token-ochre: #875810;
+  --token-ochre-soft: #F4E9D4;
+  --token-crimson: #A52525;
+  --token-crimson-soft: #F5DFDF;
+  --token-shadow-folio: 0 1px 0 rgba(22, 21, 19, 0.06), 0 8px 24px -16px rgba(22, 21, 19, 0.14);
+}
+
+.dark {
+  --token-paper: #141311;
+  --token-paper-elevated: #1B1916;
+  --token-paper-sunken: #0E0D0B;
+  --token-ink: #EDE8DE;
+  --token-ink-muted: #B6B0A4;
+  --token-ink-faint: #928C80;
+  --token-rule: #2F2B26;
+  --token-rule-strong: #4A443C;
+  --token-signal: #EC5E42;
+  --token-signal-soft: #311D18;
+  --token-signal-ink: #131210;
+  --token-moss: #62B087;
+  --token-moss-soft: #172A20;
+  --token-ochre: #E0A349;
+  --token-ochre-soft: #2C2213;
+  --token-crimson: #EB6E6E;
+  --token-crimson-soft: #2E1919;
+  --token-shadow-folio: 0 1px 0 rgba(0, 0, 0, 0.35), 0 12px 28px -16px rgba(0, 0, 0, 0.6);
+}
+
+@theme {
+  --color-paper: var(--token-paper);
+  --color-paper-elevated: var(--token-paper-elevated);
+  --color-paper-sunken: var(--token-paper-sunken);
+  --color-ink: var(--token-ink);
+  --color-ink-muted: var(--token-ink-muted);
+  --color-ink-faint: var(--token-ink-faint);
+  --color-rule: var(--token-rule);
+  --color-rule-strong: var(--token-rule-strong);
+  --color-signal: var(--token-signal);
+  --color-signal-soft: var(--token-signal-soft);
+  --color-signal-ink: var(--token-signal-ink);
+  --color-moss: var(--token-moss);
+  --color-moss-soft: var(--token-moss-soft);
+  --color-ochre: var(--token-ochre);
+  --color-ochre-soft: var(--token-ochre-soft);
+  --color-crimson: var(--token-crimson);
+  --color-crimson-soft: var(--token-crimson-soft);
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --shadow-folio: var(--token-shadow-folio);
+}
+
+@layer base {
+  html {
+    background-color: var(--token-paper);
+    color: var(--token-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--token-paper);
+    color: var(--token-ink);
+    font-family: var(--font-sans);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Subtle archival paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .dark body::before {
+    opacity: 0.045;
+  }
+
+  ::selection {
+    background-color: var(--token-signal-soft);
+    color: var(--token-ink);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--token-signal);
+    outline-offset: 2px;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Custom slim archival scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--token-paper);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--token-rule-strong);
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--token-ink-faint);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes dossier-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-dossier-enter {
+  animation: dossier-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-drain {
+  transform-origin: left center;
+  animation: toast-drain 4500ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-dossier-enter,
+  .animate-toast-drain,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
