@@ -1,9 +1,11 @@
 import cors from 'cors';
-import express from 'express';
-import helmet from 'helmet';
+import express, { type RequestHandler } from 'express';
+import helmetImport, { type HelmetOptions } from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { apiRouter } from './routes/apiRoutes.js';
+
+const helmet = helmetImport as unknown as (options?: HelmetOptions) => RequestHandler;
 
 export function createApp() {
   const app = express();
