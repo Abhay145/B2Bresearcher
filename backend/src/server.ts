@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { createApp } from './app.js';
+import app from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/database.js';
 import { env, getIntegrationStatus } from './config/env.js';
 import { logger } from './utils/logger.js';
@@ -17,7 +17,6 @@ async function bootstrap() {
     searchConfigured: integrationStatus.search.configured,
   });
 
-  const app = createApp();
   const server = app.listen(env.PORT, () => {
     logger.info(`Backend API listening on http://localhost:${env.PORT}`);
   });
