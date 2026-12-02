@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://b2-bresearcher.vercel.app/api/:path*"
+    }
+  ]
+}

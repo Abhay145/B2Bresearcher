@@ -17,8 +17,12 @@ const READY_STATES: Record<number, string> = {
 };
 
 let lastConnectionError: string | undefined;
+let connectionPromise: Promise<boolean> | undefined;
 
 export async function connectDatabase(uriOverride?: string): Promise<boolean> {
+  if (mongoose.connection.readyState === 1) return true;
+  if (connectionPromise) return connectionPromise;
+
   const uri = (uriOverride ?? env.MONGODB_URI).trim();
   if (!uri) {
     lastConnectionError = 'MONGODB_URI is not configured in environment variables.';
@@ -28,19 +32,24 @@ export async function connectDatabase(uriOverride?: string): Promise<boolean> {
     return false;
   }
 
-  try {
-    await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 5000,
+  connectionPromise = mongoose
+    .connect(uri, { serverSelectionTimeoutMS: 5000 })
+    .then(() => {
+      lastConnectionError = undefined;
+      logger.info('Connected to MongoDB');
+      return true;
+    })
+    .catch((err: unknown) => {
+      const message = err instanceof Error ? err.message : 'Unknown MongoDB connection error';
+      lastConnectionError = message;
+      logger.error('Failed to connect to MongoDB', { error: message });
+      return false;
+    })
+    .finally(() => {
+      connectionPromise = undefined;
     });
-    lastConnectionError = undefined;
-    logger.info('Connected to MongoDB');
-    return true;
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unknown MongoDB connection error';
-    lastConnectionError = message;
-    logger.error('Failed to connect to MongoDB', { error: message });
-    return false;
-  }
+
+  return connectionPromise;
 }
 
 export async function disconnectDatabase(): Promise<void> {

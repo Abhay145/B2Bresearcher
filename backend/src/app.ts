@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express, { type RequestHandler } from 'express';
 import helmetImport, { type HelmetOptions } from 'helmet';
+import { connectDatabase } from './config/database.js';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { apiRouter } from './routes/apiRoutes.js';
@@ -22,6 +23,14 @@ export function createApp() {
     })
   );
   app.use(express.json({ limit: '1mb' }));
+  app.use(async (_req, _res, next) => {
+    try {
+      await connectDatabase();
+      next();
+    } catch (error) {
+      next(error);
+    }
+  });
 
   app.use('/api', apiRouter);
 
@@ -37,3 +46,6 @@ export function createApp() {
   app.use(errorHandler);
   return app;
 }
+
+const app = createApp();
+export default app;
